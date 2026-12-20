@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С днём рождения!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Neucha&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== ЦВЕТА — меняй здесь ===== */
+  :root{
+    --bg1:#ffe9f0;      /* фон сверху */
+    --bg2:#ffc9dc;      /* фон снизу */
+    --rose:#e8648f;     /* главный розовый (заголовок) */
+    --deep:#a8325d;     /* тёмно-розовый (текст) */
+    --paper:#fffafc;    /* цвет бумаги письма */
+    --line:#f6c9d8;    /* линии в письме */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;
+    color:var(--deep);
+    font-family:'Neucha',cursive;font-size:22px;line-height:1.5;
+    overflow-x:hidden;
+  }
+  main{position:relative;z-index:1}
+  section{max-width:860px;margin:0 auto;padding:80px 22px}
+ 
+  /* сердечки, летящие вверх */
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .heart{position:absolute;bottom:-50px;line-height:1;opacity:0;animation:rise linear forwards}
+  @keyframes rise{
+    0%{transform:translate(0,0) rotate(-8deg);opacity:0}
+    12%{opacity:.85}
+    50%{transform:translate(var(--sway),-55vh) rotate(8deg)}
+    100%{transform:translate(0,-115vh) rotate(-8deg);opacity:0}
+  }
+ 
+  /* плавное появление */
+  .js .rv{opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .9s,transform .9s}
+  .js .rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+  .rv{transform:rotate(var(--r,0deg))}
+  @media (prefers-reduced-motion:reduce){.js .rv{transition:none}}
+ 
+  /* ===== 1. ЗАГОЛОВОК ===== */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .hero small{font-size:24px;letter-spacing:.1em}
+  .hero h1{
+    font-family:'Pacifico',cursive;font-weight:400;color:var(--rose);
+    font-size:clamp(46px,12vw,110px);line-height:1.1;margin:10px 0 20px;
+    text-shadow:3px 3px 0 #fff,0 8px 24px rgba(232,100,143,.35);
+  }
+  .hint{opacity:.7;font-size:18px}
+ 
+  /* ===== 2. ФОТО ===== */
+  .photos{display:flex;flex-wrap:wrap;justify-content:center;gap:46px 40px}
+  .polaroid{width:min(300px,84vw);background:#fff;padding:12px 12px 14px;position:relative;
+    box-shadow:0 12px 28px rgba(168,50,93,.25)}
+  .polaroid .ph{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;
+    background:#ffeef4;border:1px dashed #e7a3bb;color:#c98aa3;font-size:16px;padding:8px}
+  .polaroid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .polaroid p{text-align:center;font-family:'Caveat',cursive;font-size:28px;margin-top:10px;line-height:1.1}
+  .tape{position:absolute;top:-14px;left:50%;width:100px;height:30px;margin-left:-50px;
+    background:rgba(255,182,205,.8);transform:rotate(-3deg);z-index:2}
+ 
+  /* ===== 3. ПИСЬМО ===== */
+  .letter{max-width:600px;margin:0 auto;background:var(--paper);border-radius:16px;
+    padding:46px clamp(22px,6vw,56px) 40px;position:relative;
+    box-shadow:0 14px 34px rgba(168,50,93,.22);
+    background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 52px}
+  .letter .top{text-align:center;color:var(--rose);letter-spacing:.5em;margin-bottom:10px;background:var(--paper)}
+  .letter p{line-height:34px;margin-bottom:34px}
+  .letter .sign{font-family:'Caveat',cursive;font-size:34px;line-height:34px;color:var(--rose);margin-top:-6px}
+  .letter::after{content:"♥";position:absolute;right:20px;bottom:14px;color:var(--rose);font-size:28px}
+ 
+  footer{text-align:center;padding:20px 0 70px;font-size:18px;opacity:.75}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+ 
+<main>
+ 
+  <!-- ===== 1. ЗАГОЛОВОК ===== -->
+  <section class="hero">
+    <small>♥ ♥ ♥</small>
+    <h1>С днём рождения,<br>София!</h1>
+    <p class="hint">листай вниз ↓</p>
+  </section>
+ 
+  <!-- ===== 2. ФОТО ===== -->
+  <section class="photos">
+    <figure class="polaroid rv" style="--r:-4deg">
+      <div class="tape"></div>
+      <div class="ph">photo1.jpg<img src="фотки_софия/2019.jpg" alt=""></div>
+      <p>Вместе с самого детства..</p>
+    </figure>
+    <figure class="polaroid rv" style="--r:3deg;margin-top:30px">
+      <div class="tape" style="transform:rotate(4deg)"></div>
+      <div class="ph">photo2.jpg<img src="фотки_софия/2026.jpg" alt=""></div>
+      <p>..и до сих пор ⸜(｡˃ ᵕ ˂ )⸝♡</p>
+    </figure>
+  </section>
+ 
+  <!-- ===== 3. ПИСЬМО ===== -->
+  <section>
+    <div class="letter rv">
+      <div class="top">♥ ♥ ♥</div>
+      <p>Кошечка моя любимая,</p>
+      <p>От всей души поздравляю тебя с 19-летием!!! С этим прекрасным возрастом!</p>
+      <p>Софиечка - ты просто лучик солнца, и я хочу пожелать тебе не терять этот свет изнутри. Много улыбаться, ведь у тебя такая красивая улыбка (˶˃ ᵕ ˂˶) Исполнения всех твоих желаний, много любви, вдохновения, здоровья и счастья. Желаю тебе всегда оставаться такой же красивой, веселой, интересной и прекрасной Софией. Желаю тебе всегда смело идти вперед, не боясь будущего, и никогда не сдаваться. Желаю, чтоб тебя окружали только верные и искренние люди, всегда готовые прийти тебе на помощь (я!), ведь это так важно.</p>
+      <p>Мы дружим уже так много лет, начиная с начальной школы ( ˘͈ ᵕ ˘͈♡), а еще ходили вместе на гимнастику!  вместе прошли через огонь и воду, мы всегда выслушивали и поддерживали друг друга. Я очень ценю тебя и нашу дружбу, и надеюсь, что она будет длиться вечно ❤</p>
+      <p>С днём рождения!</p>
+      <div class="sign">от Натали ♡</div>
+    </div>
+  </section>
+ 
+  <footer>с любовью ♥</footer>
+</main>
+ 
+<script>
+  // если файла с фото нет, остаётся пунктирная заглушка
+  document.querySelectorAll('.ph img').forEach(img => {
+    const hide = () => img.style.display = 'none';
+    img.addEventListener('error', hide);
+    if (img.complete && img.naturalWidth === 0) hide();
+  });
+ 
+  // плавное появление блоков
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+ 
+  // сердечки вверх
+  const box = document.getElementById('hearts');
+  const pinks = ['#ff8fb1','#ff6f9c','#ffb3c8','#f06292','#ffc2d4','#e8648f'];
+  function heart(x, y){
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = '♥';
+    h.style.left = (x ?? Math.random()*100) + (x === undefined ? '%' : 'px');
+    if (y !== undefined) h.style.bottom = (innerHeight - y) + 'px';
+    h.style.fontSize = (12 + Math.random()*28) + 'px';
+    h.style.color = pinks[Math.floor(Math.random()*pinks.length)];
+    h.style.setProperty('--sway', (Math.random()*80 - 40) + 'px');
+    h.style.animationDuration = (7 + Math.random()*6) + 's';
+    box.appendChild(h);
+    h.addEventListener('animationend', () => h.remove());
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => heart(), 450);              // ✏️ чаще/реже: меняй 450 (миллисекунды)
+    addEventListener('pointerdown', e => {        // сердечки при нажатии на экран
+      for (let i = 0; i < 5; i++) heart(e.clientX + Math.random()*30 - 15, e.clientY);
+    });
+  }
+</script>
+</body>
+</html>
